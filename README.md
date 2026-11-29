@@ -32,7 +32,7 @@ These cartoon references are the "teacher" images for [AI Bead Pattern](https://
 | 148 | with a rerun version |
 | 1,250 | annotation records: 1,162 accepted, 88 redo |
 
-Of the accepted records, 1,156 are labelled as Codex reviews and 6 as manual choices; these are the labels stored in the records. The 500 comparisons and the 1,250 records are different sets. Details are in the [developer notes](docs/development.md).
+Of the accepted records, 1,156 are labelled as model reviews and 6 as manual choices; these are the labels stored in the records. The 500 comparisons and the 1,250 records are different sets. Details are in the [developer notes](docs/development.md).
 
 ## Features
 

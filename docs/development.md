@@ -5,7 +5,7 @@
 
 Open `index.html` for the review app, `showcase.html` for the read-only identity tour, or `demo.html` for a standalone synthetic exercise. The production manifest contains **500 source comparisons**, with 500 old and 148 rerun candidates. This source package retains all 1,148 original repository display images, together with the original data.json and attribution records. New choices remain disabled until every image required by the current comparison loads successfully. Keyboard shortcuts and direct choice handlers use the same gate.
 
-The newly supplied annotation source contains **1,250 current rows**: 1,162 pass and 88 redo. Counting its actual reviewer fields gives 1,156 Codex-labelled passes and 6 human-choice-labelled passes; all 88 redo rows are Codex-labelled. These are record attributions, not independent authentication of reviewers or visual re-review. The 500-page comparisons and 1,250 annotation pool have different denominators. Full raw-field and version-identity audit results accompany the handoff; page identities were not edited to force agreement.
+The newly supplied annotation source contains **1,250 current rows**: 1,162 pass and 88 redo. Counting its actual reviewer fields gives 1,156 model-labelled passes and 6 human-choice-labelled passes; all 88 redo rows are model-labelled. These are record attributions, not independent authentication of reviewers or visual re-review. The 500-page comparisons and 1,250 annotation pool have different denominators. Full raw-field and version-identity audit results accompany the handoff; page identities were not edited to force agreement.
 
 ## Import and recovery
 
