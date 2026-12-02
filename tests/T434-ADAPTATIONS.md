@@ -1,22 +1,20 @@
 # T434 对 P318 的测试接口适配
 
-原始 `input/T434/tests` 和 37 个清单输入保持字节不变。此目录的 13 项测试是单独的适配层，不冒称原字节测试。原字节 T434 测试已在附带旧基线控制上 3/13，通过原 T434 patch 的控制上 13/13；日志在 `../test_review/`。模型/真实 GitHub/API 均未调用。
+历史交付中的原始 `input/T434/tests` 和 37 个清单输入保持原字节。本目录的 13 项测试在这些输入之上增加接口适配。既有原字节 T434 测试在随附旧基线上通过 3/13，在采用原 T434 patch 的对照上通过 13/13；历史交付日志保存在当时的 `../test_review/`；现行仓库的测试入口位于 `tests/t434/`，统一检查与输出规则见[开发说明](../docs/development.md)。这些记录来自离线检查，未调用模型、真实 GitHub 或 API。
 
-运行（输出放本目录外或本目录日志，不写 merged）：
+运行时把输出放在本目录外或日志目录，使用 `verify.py --out` 指定输出目录：
 
 ```sh
-REVIEW_SOURCE_ROOT=/tmp/w04_review_merge_20261127/merged \
-NODE_OPTIONS=--require=/tmp/w04_review_merge_20261127/test_review/deny-network.cjs \
-node --test tests/review-validation.test.cjs
+node --test tests/t434/review-validation.test.cjs
 ```
 
-## 统一 harness 变化
+## 测试入口做了哪些适配
 
-- 保留原 fixtures 原字节，以 `REVIEW_SOURCE_ROOT` 只读加载实际共享 validator、P318 core、sync、app。未替换业务函数。
-- P318 的 `window=globalThis`、动态 dataset、`QWEN_REVIEW_CONFIG.fetch`、test token 命名空间和 Storage `length/key` 为真实接口；将原 doubles 补齐，而不是将业务行为改成测试答案。
-- DOM 增加实际页面所需 options、classList、querySelector、focus，IMG 在 microtask 中产生合成成功 load，并有 complete/naturalWidth/decode。这里只用于 validator 契约；加载失败与快速切换仍须真实浏览器单独覆盖。
-- `import()` 显式走新“导入标注” `#labels-file`。原 P318 `#file/importData` 是“恢复备份”逐条隔离入口，另由原 P318 测试覆盖；不靠数据中的 legacy/is_test/schema 标志偷偷切换安全语义。
-- 未连接 sync 的 stub 补 configure、legacyInfo、legacyPending、backup 等真实生命周期接口。连接的用真实 sync，HTTP 是原 fixture 内存服务器；Node socket 入口额外禁止网络。
+- fixtures 保留原字节；通过 `REVIEW_SOURCE_ROOT` 只读加载共享 validator、P318 core、sync、app，使用实际业务函数。
+- 按 P318 的实际接口补齐测试替身：`window=globalThis`、动态 dataset、`QWEN_REVIEW_CONFIG.fetch`、test token 命名空间和 Storage `length/key`。
+- DOM 替身补上页面所需的 options、classList、querySelector、focus；IMG 在 microtask 中触发合成成功 load，并提供 complete/naturalWidth/decode。此处检查 validator 契约，加载失败和快速切换由单独的真实浏览器用例覆盖。
+- `import()` 明确使用“导入标注”入口 `#labels-file`。原 P318 `#file/importData` 负责“恢复备份”的逐条隔离，由原 P318 测试覆盖；legacy/is_test/schema 标志不会改变所选入口的检查语义。
+- 未连接 sync 的替身补上 configure、legacyInfo、legacyPending、backup 等生命周期接口。连接 sync 的用例使用真实模块，HTTP 由原 fixture 内存服务器处理；Node socket 入口另行阻断网络。
 
 ## 逐项语义与适配
 
@@ -38,4 +36,4 @@ node --test tests/review-validation.test.cjs
 
 ## 结果归档
 
-`first-run.log` 是生产初版的真实结果：10/13 通过、3 项失败，未覆盖掉。第 5 项是 canonical order 的接口适配；第 9 项是诊断 pending 投影不完整；第 11 项是加载前缺少 retry 状态。最终结果另存，不能将首轮改写为通过。
+`first-run.log` 保留初版实跑结果：10/13 通过、3 项失败。第 5 项涉及 canonical order 接口适配；第 9 项是诊断中的 pending 投影不完整；第 11 项是加载前缺少 retry 状态。最终结果单独保存，首轮记录保留原样。
