@@ -37,7 +37,7 @@ Of the accepted records, 1,156 are labelled as model reviews and 6 as manual cho
 ## Features
 
 - **Three-way choice with the keyboard**: `1` / `2` pick the original or the rerun, `3` sends it back for redo, `←` / `→` move between images; choosing advances automatically.
-- **Saved as you go**: every choice is written to the browser first; export JSON or CSV at any time, and import a backup with a full validation pass before anything is replaced.
+- **Saved as you go**: every choice is written to the browser first; export JSON or CSV at any time. File import appends valid history events, skips duplicates and quarantines invalid records while preserving existing history.
 - **Optional GitHub sync**: with a fine-grained token kept only in the current tab session, choices are uploaded in batches and shown as confirmed only after they are read back. Sync uses a repository-authorized token with Contents read/write access; repository target values in `config.js` describe the destination, while your token supplies permission.
 - **Read-only showcase**: [`showcase.html`](showcase.html) browses all 500 comparisons with filters and a sandbox pick that never leaves the page; Chinese and English.
 - **Image credits**: every source photo carries its author, licence and source page ([ATTRIBUTIONS.json](ATTRIBUTIONS.json)).

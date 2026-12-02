@@ -9,8 +9,8 @@ The newly supplied annotation source contains **1,250 current rows**: 1,162 pass
 
 ## Import and recovery
 
-- **Import annotations / 导入标注（整包检查）** validates every incoming record with the shared source/candidate validator, then normalizes the complete set and checks event collisions/history structure before committing. A bad tail leaves previous labels, journal and queue untouched. This path rejects unknown source identities while preserving valid historical candidate hashes.
-- **Recover backup / 恢复备份（保留异常）** keeps P318's per-record journal recovery. Old source-hash comparisons may remain archived; malformed records remain quarantined. Invalid records do not become current choices. Recovery flags do not switch the ordinary-import path into a permissive mode.
+- **File import / 文件导入（逐条恢复）** uses `journal.importData` from the visible file picker. It appends valid history events, skips duplicates and quarantines malformed records. Existing history stays in the journal; old source-hash comparisons can remain archived. A backup's sync queue is restored through the shared queue validator before seeding saved history.
+- **Programmatic annotation import / 程序化整包导入** is the separate `window.reviewApp.importLabels` helper. It validates and normalizes the full input, checks event collisions and history structure, and then commits. A bad tail leaves previous labels, journal and queue untouched. The visible file picker calls the per-record import path above.
 - The same shared validator checks outbound queue entries and batches. A bad or not-yet-verifiable queue is held without an HTTP request; original browser-storage bytes remain available for diagnosis. A missing legacy `seen` index is rebuilt from validated pending entries and immutable batch/receipt entries, preventing the migration of one old action from creating a second upload. Old labels are not deleted to make a new import pass.
 
 `tools/P318-recover.cjs` is the supplied original recovery CLI with one narrowly scoped change: all output JSON uses the existing credential sanitizer. `recover.cjs` preserves the earlier W04 single-file CLI interface.
@@ -20,7 +20,7 @@ node tools/P318-recover.cjs --dataset data.json --out /tmp/recovered [--test-dat
 node recover.cjs --dataset data.json --out /tmp/recovered.json backup.json
 ```
 
-Exit 0 means conflict-free recovery; 3 means inspect retained conflicts/quarantine; 2 means command/input error. Neither CLI contacts a remote service. Retain schema-2 backups and restore them with this reader; the old schema-1 reader cannot preserve the event journal.
+Both commands return 2 for command/input errors. `recover.cjs` returns 3 when the merged output contains conflicts or quarantine, and 0 otherwise. `tools/P318-recover.cjs` also returns 3 for incomplete events, batch conflicts, batch errors or queue errors; inspect its retained diagnostics and merge report before adopting the result. Neither CLI contacts a remote service. Retain schema-2 backups and restore them with this reader; the old schema-1 reader cannot preserve the event journal.
 
 ## Offline verification
 
